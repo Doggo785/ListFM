@@ -91,6 +91,7 @@ Each PR wires the ribbon to the screen's real data and deletes the old code it r
 
 - *(done, #172)* **Past periods on the shelf**: a scheduled automation (monthly or slower) shows on its shelf the periods it closed and never made, back to the first listen, each one made on the spot as the schedule would have made it then. Shelves go by period and name it ("Summer 2026"); from 45 playlists the shelf warns and the cover of the oldest period burns, and the limit of 50 drops the oldest period first.
 - *(done)* **Version shown**: beside the logo in the app and in the landing page's footer. release-please bumps `frontend/package.json` with each release and Vite bakes it into the build.
+- *(done)* **What's new**: one note per release, written for users in `frontend/src/lib/whats-new.json`, serves both the app and the GitHub release. The version beside the logo glows while a release's notes are unread (kept on the account) and opens them all; a note flagged `announce` opens by itself once, never during the newcomer's guide. release-please dates the `0.0.0-next` entry, and the release workflow puts it above the commit list.
 
 ## Later (owner's go-ahead required)
 

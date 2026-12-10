@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 // What this page says must stay true of the code: change one, change the other (AGENTS.md).
-const UPDATED = "November 12, 2026";
+const UPDATED = "December 10, 2026";
 const PUBLISHER = "Stéphane Plathey";
 const CONTACT = "listfm@doggolabs.fr";
 const REPOSITORY = "https://github.com/Doggo785/ListFM";
@@ -43,7 +43,7 @@ export default function Privacy() {
 
         <Part title="What ListFM keeps">
           <List>
-            <li>Your account: your email address, your password (only as a one-way hash, never readable), and your time zone, so automations run at your hour.</li>
+            <li>Your account: your email address, your password (only as a one-way hash, never readable), your time zone, so automations run at your hour, and the latest update notes you read, so they don&apos;t light up again on another device.</li>
             <li>If you sign in with Google or Discord: the email address and the name they send. Nothing else is asked of them.</li>
             <li>Your Last.fm username. ListFM never sees your Last.fm password, and doesn&apos;t keep the key Last.fm hands over when you link it.</li>
             <li>Your listening history, read from Last.fm, and the tags Last.fm gives your music.</li>
