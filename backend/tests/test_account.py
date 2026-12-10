@@ -177,3 +177,13 @@ async def test_the_guide_is_remembered_on_the_account(client: AsyncClient):
     # Asked for again from the settings: it may start by itself once more.
     await client.put("/api/auth/me/guide", json={"done": False})
     assert (await client.get("/api/auth/me")).json()["guide_done_at"] is None
+
+
+@pytest.mark.asyncio
+async def test_the_latest_release_notes_read_are_remembered(client: AsyncClient):
+    await _register_and_login(client, _unique_email())
+    assert (await client.get("/api/auth/me")).json()["whats_new_seen"] is None
+    assert (await client.put("/api/auth/me/whats-new", json={"version": "1.2.0"})).status_code == 200
+    assert (await client.get("/api/auth/me")).json()["whats_new_seen"] == "1.2.0"
+    # Only a real release: the placeholder of notes not yet released is no version.
+    assert (await client.put("/api/auth/me/whats-new", json={"version": "0.0.0-next"})).status_code == 422

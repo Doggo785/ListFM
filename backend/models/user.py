@@ -24,4 +24,6 @@ class User(Base):
     scrobbles_complete_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # The newcomer's guide was finished or skipped: it starts by itself only before that.
     guide_done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Latest release whose What's new notes were opened: the version beside the logo glows until then.
+    whats_new_seen: Mapped[str | None] = mapped_column(String(32), nullable=True)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)  # soft delete

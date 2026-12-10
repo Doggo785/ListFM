@@ -42,6 +42,7 @@ from schemas import (
     TokenResponse,
     UserCreate,
     UserLogin,
+    WhatsNewSeen,
 )
 from services.auth import (
     create_access_token,
@@ -366,6 +367,7 @@ async def me(
         "timezone": current_user.timezone,
         "has_password": current_user.password_hash is not None,
         "guide_done_at": current_user.guide_done_at,
+        "whats_new_seen": current_user.whats_new_seen,
     }
 
 
@@ -383,6 +385,22 @@ async def set_guide(
         await db.rollback()
         raise HTTPException(status_code=500, detail="Failed to save the guide")
     return {"guide_done_at": current_user.guide_done_at}
+
+
+@router.put("/me/whats-new")
+async def set_whats_new_seen(
+    body: WhatsNewSeen,
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Remember the latest release notes read, on every device."""
+    current_user.whats_new_seen = body.version
+    try:
+        await db.commit()
+    except SQLAlchemyError:
+        await db.rollback()
+        raise HTTPException(status_code=500, detail="Failed to save the release notes read")
+    return {"whats_new_seen": current_user.whats_new_seen}
 
 
 @router.put("/me/timezone")
