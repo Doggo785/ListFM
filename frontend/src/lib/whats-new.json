@@ -1,0 +1,17 @@
+[
+  {
+    "version": "0.0.0-next",
+    "announce": true,
+    "items": [
+      "ListFM now tells you what's new: when an update brings something you can see, the version beside the logo glows. Click it to read this again."
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "items": [
+      "Periods are named the way calendars name them: a month, a season, a year.",
+      "An automation's shelf shows the periods it never made as missing tiles: click one to make that playlist now, as the schedule would have made it then.",
+      "When an automation keeps its last 50 playlists, the oldest period leaves first, and its cover burns at the edges before it goes."
+    ]
+  }
+]

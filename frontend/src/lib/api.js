@@ -103,6 +103,11 @@ export async function setGuideDone(done) {
   return request("/api/auth/me/guide", { method: "PUT", body: JSON.stringify({ done }) });
 }
 
+/** The latest release whose What's new notes were read, kept on the account so they glow on no other device. */
+export async function setWhatsNewSeen(version) {
+  return request("/api/auth/me/whats-new", { method: "PUT", body: JSON.stringify({ version }) });
+}
+
 export async function getListeningTotals() {
   return request("/api/scrobbles/totals");
 }

@@ -74,7 +74,7 @@ describe("TopNav", () => {
     await show("/dashboard");
     expect(host.textContent).toContain("doggo");
     expect(host.querySelector("img").getAttribute("src")).toBe("/me.png");
-    await act(async () => host.querySelector("button").click());
+    await act(async () => [...host.querySelectorAll("button")].find((b) => b.textContent === "Log out").click());
     expect(auth.logout).toHaveBeenCalledOnce();
     expect(host.querySelector("output").textContent).toBe("/");
   });
