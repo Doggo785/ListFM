@@ -13,6 +13,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        id: release
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+      # The release's What's new notes (frontend/src/lib/whats-new.json) go above the commit list.
+      - uses: actions/checkout@v7
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+          persist-credentials: false
+      - name: Put the What's new notes at the top of the release
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          notes=$(jq -r --arg v "$VERSION" '.[] | select(.version == $v) | .items[] | "- " + .' frontend/src/lib/whats-new.json)
+          [ -n "$notes" ] || exit 0
+          {
+            printf "## What's new\n\n%s\n\n" "$notes"
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq .body
+          } > release-notes.md
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
