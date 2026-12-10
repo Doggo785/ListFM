@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/Doggo785/ListFM/compare/v1.1.0...v1.2.0) (2026-12-10)
+
+
+### Features
+
+* **api:** remember the latest release notes each account read ([d465fca](https://github.com/Doggo785/ListFM/commit/d465fcacfd00a32a4b9db8ef1b05a2bf3f971f1f))
+* **ui:** tell users what's new when ListFM is updated ([02ea29e](https://github.com/Doggo785/ListFM/commit/02ea29e57cb474882316edd58e1ef3bba3b25427))
+
+
+### Bug Fixes
+
+* **release:** keep the What's new notes file an object so release-please rewrites it whole ([09a596d](https://github.com/Doggo785/ListFM/commit/09a596d011cc408ed03bed35708fed95ab081893))
+
 ## [1.1.0](https://github.com/Doggo785/ListFM/compare/v1.0.1...v1.1.0) (2026-11-20)
 
 
