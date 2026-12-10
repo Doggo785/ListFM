@@ -30,7 +30,7 @@ jobs:
           TAG: ${{ steps.release.outputs.tag_name }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          notes=$(jq -r --arg v "$VERSION" '.[] | select(.version == $v) | .items[] | "- " + .' frontend/src/lib/whats-new.json)
+          notes=$(jq -r --arg v "$VERSION" '.releases[] | select(.version == $v) | .items[] | "- " + .' frontend/src/lib/whats-new.json)
           [ -n "$notes" ] || exit 0
           {
             printf "## What's new\n\n%s\n\n" "$notes"

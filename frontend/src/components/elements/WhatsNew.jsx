@@ -10,7 +10,7 @@ import notes from "@/lib/whats-new.json";
 const NEXT = "0.0.0-next";
 const RELEASES = "https://github.com/Doggo785/ListFM/releases";
 const VERSION = import.meta.env.APP_VERSION;
-const RELEASED = notes.filter((entry) => entry.version !== NEXT);
+const RELEASED = notes.releases.filter((entry) => entry.version !== NEXT);
 
 /** a is a later release than b (x.y.z). */
 const newer = (a, b) => a.localeCompare(b, undefined, { numeric: true }) > 0;

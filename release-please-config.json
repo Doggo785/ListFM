@@ -18,7 +18,7 @@
         {
           "type": "json",
           "path": "frontend/src/lib/whats-new.json",
-          "jsonpath": "$[?(@.version === '0.0.0-next')].version"
+          "jsonpath": "$.releases[?(@.version === '0.0.0-next')].version"
         }
       ]
     }
