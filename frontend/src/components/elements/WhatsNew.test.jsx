@@ -11,11 +11,13 @@ vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/lib/api", () => api);
 vi.mock("@/lib/guide", () => ({ useGuide: () => guide.value }));
 vi.mock("@/lib/whats-new.json", () => ({
-  default: [
-    { version: "0.0.0-next", items: ["Not released yet"] },
-    { version: "1.10.0", items: ["Quiet"] },
-    { version: "1.9.0", announce: true, items: ["Announced"] },
-  ],
+  default: {
+    releases: [
+      { version: "0.0.0-next", items: ["Not released yet"] },
+      { version: "1.10.0", items: ["Quiet"] },
+      { version: "1.9.0", announce: true, items: ["Announced"] },
+    ],
+  },
 }));
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
