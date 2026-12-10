@@ -8,7 +8,7 @@ import Guide from "./Guide";
 
 const auth = vi.hoisted(() => ({ value: {} }));
 const sync = vi.hoisted(() => ({ value: null }));
-const api = vi.hoisted(() => ({ setGuideDone: vi.fn() }));
+const api = vi.hoisted(() => ({ setGuideDone: vi.fn(), setWhatsNewSeen: vi.fn() }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth.value }));
 vi.mock("@/hooks/useScrobbleSync", () => ({ useScrobbleSync: () => sync.value }));
 vi.mock("@/lib/api", () => api);
@@ -51,6 +51,7 @@ describe("Guide", () => {
     guide.set({ on: false, step: 0, filled: {}, automation: null, endedFor: null });
     sync.value = { complete: false, stage: "sync", eta_seconds: 720, tags_total: 0 };
     api.setGuideDone.mockReset().mockResolvedValue({});
+    api.setWhatsNewSeen.mockReset().mockResolvedValue({});
   });
   afterEach(async () => {
     await act(async () => root.unmount());
@@ -75,6 +76,8 @@ describe("Guide", () => {
     await click("Skip");
     expect(bubble()).toBeNull();
     expect(api.setGuideDone).toHaveBeenCalledWith(true);
+    // A newcomer has no earlier release notes to catch up on.
+    expect(api.setWhatsNewSeen).toHaveBeenCalledWith(import.meta.env.APP_VERSION);
     await show();
     expect(bubble()).toBeNull();
   });

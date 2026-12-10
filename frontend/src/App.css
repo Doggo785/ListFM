@@ -464,8 +464,76 @@ html, body, #root {
 }
 
 .top-nav__version {
+  position: relative;
+  /* A target bigger than its letters, without moving them. */
+  margin: -8px -6px;
+  padding: 8px 6px;
   font: 400 var(--text-xs)/1 var(--font-display);
   color: var(--text-muted);
+  transition: color var(--duration-quick);
+}
+.top-nav__version:hover,
+.top-nav__version[data-unread] {
+  color: var(--ember);
+}
+.top-nav__version:focus-visible {
+  outline: 2px solid var(--ember-9);
+  outline-offset: -2px;
+}
+/* Unread notes: a pixel that glows beside the version until they are opened. */
+.top-nav__version[data-unread]::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--ember-9);
+  animation: version-glow 1.6s steps(4) infinite alternate;
+}
+@keyframes version-glow {
+  to { background: var(--ember-6); }
+}
+
+.whats-new {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: min(55vh, 420px);
+  margin-bottom: 24px;
+  overflow-y: auto;
+}
+.whats-new__version {
+  margin-bottom: 8px;
+  font: 400 var(--text-sm)/1 var(--font-display);
+  color: var(--ember);
+}
+.whats-new__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: square;
+}
+.whats-new__items li::marker {
+  color: var(--ember);
+}
+.whats-new__github {
+  margin-right: auto;
+  align-self: center;
+  padding: 6px;
+  color: var(--text-muted);
+  transition: color var(--duration-quick);
+}
+.whats-new__github:hover {
+  color: var(--text);
+}
+.whats-new__github:focus-visible {
+  outline: 2px solid var(--ember-9);
+}
+@media (pointer: coarse) {
+  .top-nav__version { margin-block: -14px; padding-block: 14px; }
+  .whats-new__github { padding: 14px; }
 }
 
 .top-nav__links {
@@ -721,6 +789,7 @@ html, body, #root {
   .guide-resume { height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .top-nav__version[data-unread]::after { animation: none; }
   .guide-frame,
   .guide__hint::before { animation: none; }
   .guide-frame,

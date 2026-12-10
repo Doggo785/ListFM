@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import BackgroundTasks from "@/components/elements/BackgroundTasks";
+import WhatsNew from "@/components/elements/WhatsNew";
 
 const LINKS = [
   { label: "Dashboard", to: "/dashboard" },
@@ -31,7 +32,7 @@ export default function TopNav() {
       <div className="top-nav__main" data-quiet>
         <span className="top-nav__brand">
           <Link to="/dashboard" className="top-nav__logo">ListFM</Link>
-          <span className="top-nav__version">v{import.meta.env.APP_VERSION}</span>
+          <WhatsNew />
         </span>
         <nav ref={nav} className="top-nav__links" aria-label="Main">
           {LINKS.map(({ label, to }) => (

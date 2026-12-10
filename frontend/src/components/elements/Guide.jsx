@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useScrobbleSync } from "@/hooks/useScrobbleSync";
-import { setGuideDone } from "@/lib/api";
+import { setGuideDone, setWhatsNewSeen } from "@/lib/api";
 import { EDITOR, EDITOR_START, STEPS, arrived, canGoOn, guide, guideContext, onRoute, useGuide } from "@/lib/guide";
 
 const PAD = 8; // Pixels between what is shown and its frame.
@@ -96,7 +96,9 @@ export default function Guide() {
 
   const end = () => {
     guide.set({ on: false, endedFor: user.id });
-    setGuideDone(true).then(refreshUser).catch(() => {}); // Kept in this browser anyway: it will not start again here.
+    // A newcomer has no earlier release to catch up on; a replay leaves the notes read as they were.
+    const saved = [setGuideDone(true), !user.guide_done_at && setWhatsNewSeen(import.meta.env.APP_VERSION)];
+    Promise.all(saved).then(refreshUser).catch(() => {}); // Kept in this browser anyway: it will not start again here.
   };
 
   useEffect(() => {
