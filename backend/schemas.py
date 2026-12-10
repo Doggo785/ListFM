@@ -149,6 +149,12 @@ class GuideUpdate(BaseModel):
     done: bool
 
 
+class WhatsNewSeen(BaseModel):
+    """The release whose What's new notes were just read."""
+
+    version: str = Field(pattern=r"^\d+\.\d+\.\d+$", max_length=32)
+
+
 class TimezoneUpdate(BaseModel):
     timezone: str
 
